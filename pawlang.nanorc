@@ -1,0 +1,38 @@
+## PawLang syntax highlighting for GNU nano
+## https://github.com/antlerpaw/pawlang
+##
+## Installation: copy this file somewhere (e.g. ~/.nano/pawlang.nanorc)
+## and add the following line to your ~/.nanorc:
+##
+##     include "~/.nano/pawlang.nanorc"
+##
+
+syntax "PawLang" "\.paw$"
+comment "//"
+
+# Function names (calls and declarations); builtins/keywords below override
+color brightblue "\<[A-Za-z_][A-Za-z0-9_]*\>[[:space:]]*\("
+
+# Keywords
+color brightmagenta "\<(fn|let|if|else|while|return)\>"
+color brightred "\<(true|false)\>"
+
+# Types, including array types such as int[] / string[] / bool[]
+color brightcyan "\<(int|string|bool|void)\[\]"
+color brightcyan "\<(int|string|bool|void)\>"
+
+# Built-in functions
+color brightyellow "\<(print|say|task|spawn|len|push|char_at|substr|chr|int_to_str|read_file|write_file|arg|arg_count|exit|read_line|read_bytes|write_stdout|str_to_int)\>"
+
+# Numbers
+color brightred "\<[0-9]+\>"
+
+# Operators
+color brightwhite "(->|==|!=|<=|>=|&&|\|\||[-+*/%<>=!])"
+
+# Strings, with escape sequences highlighted separately
+color brightgreen "\"([^"\\]|\\.)*\""
+color brightyellow "\\(n|t|\"|\\)"
+
+# Comments (last, so they win over everything inside them)
+color brightblack "//.*$"
